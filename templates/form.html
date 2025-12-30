@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Hitung Kalori Ideal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeUp { animation: fadeUp .7s ease-out; }
+    </style>
+</head>
+
+<body class="min-h-screen bg-cover bg-center bg-no-repeat flex items-center justify-center p-6"
+      style="background-image: url('{{ url_for('static', filename='run.jpg') }}');">
+
+    <div class="bg-white/20 backdrop-blur-2xl shadow-2xl rounded-3xl p-10 w-full max-w-xl 
+                border border-white/40 animate-fadeUp">
+
+        <!-- ICON + TITLE -->
+        <div class="text-center mb-6">
+            <img src="https://cdn-icons-png.flaticon.com/512/2964/2964514.png"
+                 class="w-20 mx-auto drop-shadow-xl mb-4">
+            <h2 class="text-4xl font-extrabold text-white drop-shadow">Hitung Kalori Ideal</h2>
+            <p class="text-white/90 mt-2">Masukkan data kamu untuk menghitung kebutuhan kalori harian</p>
+        </div>
+
+        <!-- FORM -->
+        <form action="/hasil" method="POST" class="space-y-5">
+
+            <div>
+                <label class="font-semibold text-white">Nama</label>
+                <input name="nama" 
+                       class="w-full p-3 rounded-xl bg-white/60 border border-white/40 
+                              focus:ring-2 focus:ring-pink-300 transition"
+                       required>
+            </div>
+
+            <div>
+                <label class="font-semibold text-white">Jenis Kelamin</label>
+                <select name="jk" 
+                        class="w-full p-3 rounded-xl bg-white/60 border border-white/40 
+                               focus:ring-2 focus:ring-pink-300 transition"
+                        required>
+                    <option>Laki-laki</option>
+                    <option>Perempuan</option>
+                </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="font-semibold text-white">Berat (kg)</label>
+                    <input name="berat" type="number"
+                           class="w-full p-3 rounded-xl bg-white/60 border border-white/40 
+                                  focus:ring-2 focus:ring-pink-300 transition"
+                           required>
+                </div>
+                <div>
+                    <label class="font-semibold text-white">Tinggi (cm)</label>
+                    <input name="tinggi" type="number"
+                           class="w-full p-3 rounded-xl bg-white/60 border border-white/40
+                                  focus:ring-2 focus:ring-pink-300 transition"
+                           required>
+                </div>
+            </div>
+
+            <div>
+                <label class="font-semibold text-white">Umur</label>
+                <input name="umur" type="number"
+                       class="w-full p-3 rounded-xl bg-white/60 border border-white/40 
+                              focus:ring-2 focus:ring-pink-300 transition"
+                       required>
+            </div>
+
+            <div>
+                <label class="font-semibold text-white">Target Berat (kg)</label>
+                <input name="target" type="number"
+                       class="w-full p-3 rounded-xl bg-white/60 border border-white/40
+                              focus:ring-2 focus:ring-pink-300 transition"
+                       required>
+            </div>
+
+            <div>
+                <label class="font-semibold text-white">Tingkat Aktivitas</label>
+                <select name="aktivitas"
+                        class="w-full p-3 rounded-xl bg-white/60 border border-white/40
+                               focus:ring-2 focus:ring-pink-300 transition">
+                    <option>Jarang Aktif</option>
+                    <option>Sedikit Aktif</option>
+                    <option>Cukup Aktif</option>
+                    <option>Sangat Aktif</option>
+                    <option>Berat</option>
+                </select>
+            </div>
+<!-- BUTTON CENTER -->
+<div class="flex justify-center pt-4">
+    <button type="submit"
+        class="relative px-12 py-4 text-lg font-semibold text-white rounded-2xl
+               bg-gradient-to-r from-emerald-500 to-teal-500
+               shadow-[0_0_20px_rgba(16,185,129,0.5)]
+               hover:shadow-[0_0_35px_rgba(20,184,166,0.9)]
+               hover:scale-110 active:scale-95
+               transition-all duration-300 overflow-hidden group">
+
+        <!-- Glow animasi -->
+        <span class="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent
+                     translate-x-[-200%] group-hover:translate-x-[200%]
+                     transition-transform duration-700"></span>
+
+        Hitung Kalori
+    </button>
+</div>
+           
+
+        </form>
+    </div>
+
+</body>
+</html>

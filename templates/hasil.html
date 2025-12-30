@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Hasil Perhitungan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="min-h-screen bg-cover bg-center bg-no-repeat p-6"
+      style="background-image: url('{{ url_for('static', filename='ijo.jpg') }}');">
+
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+<!-- ================= KIRI ================= -->
+<div class="bg-white/40 backdrop-blur-xl p-10 rounded-3xl shadow-2xl border border-white/60">
+
+    <h2 class="text-4xl font-extrabold text-center mb-6 text-slate-900">
+        Hasil Perhitungan
+    </h2>
+
+    <p class="text-lg mb-4"><b>Nama:</b> {{ nama }}</p>
+
+    <!-- KALORI -->
+    <div class="mb-6">
+        <p class="font-semibold">Kebutuhan Kalori Ideal / Hari</p>
+        <span class="text-4xl font-bold text-emerald-700">
+            {{ kalori }} kkal
+        </span>
+        <p class="text-sm text-slate-700 mt-1">
+            Dihitung dari BMR × faktor aktivitas (forward chaining & fuzzy).
+        </p>
+    </div>
+
+    <!-- BMI -->
+    <div class="bg-green-100 p-5 rounded-xl shadow mb-6">
+        <h3 class="font-bold text-lg mb-2">Analisis BMI (WHO)</h3>
+
+        <p>
+            BMI Saat Ini:
+            <b>{{ bmi }}</b>
+            <span class="text-emerald-700">({{ kategori_bmi }})</span>
+        </p>
+
+        <p class="mt-1">
+            BMI Target:
+            <b>{{ bmi_target }}</b>
+            <span class="text-indigo-700">({{ kategori_bmi_target }})</span>
+        </p>
+    </div>
+
+    <!-- TARGET -->
+    <div class="bg-indigo-100 p-5 rounded-xl shadow mb-6">
+        <h3 class="font-bold text-lg mb-2">Target Berat Badan</h3>
+
+        <p>Target: <b>{{ target }} kg</b></p>
+
+        {% if selisih < 0 %}
+            <p>Tujuan: <b>Menurunkan</b> {{ selisih|abs }} kg</p>
+        {% elif selisih > 0 %}
+            <p>Tujuan: <b>Menambah</b> {{ selisih }} kg</p>
+        {% else %}
+            <p>Berat sudah sesuai target</p>
+        {% endif %}
+
+        <p class="mt-3">
+            <b>Rekomendasi Kalori Berdasarkan Target:</b><br>
+            <span class="text-indigo-700 font-bold">
+                {{ kalori_target_harian }} kkal / hari
+            </span>
+        </p>
+
+        <p class="mt-3">
+            <b>Rekomendasi Aktivitas:</b><br>
+            <span class="text-indigo-700 font-bold">
+                {{ aktivitas_minggu }} menit / minggu
+            </span>
+        </p>
+
+        <p class="mt-2 font-semibold text-indigo-800">
+            {{ status_target }}
+        </p>
+    </div>
+
+    <!-- RINGKASAN -->
+    <div class="bg-white p-5 rounded-xl shadow border">
+        <h3 class="font-bold text-lg mb-2">Ringkasan Sistem Pakar</h3>
+        <ul class="text-sm text-slate-700 space-y-1">
+            <li>• Berat Ideal (Broca): <b>{{ berat_ideal }} kg</b></li>
+            <li>• BMR: <b>{{ bmr }} kkal</b></li>
+            <li>• Inferensi: <b>Forward Chaining</b></li>
+            <li>• Fuzzy: <b>Trapezoid – Sugeno</b></li>
+        </ul>
+    </div>
+
+</div>
+
+<!-- ================= KANAN ================= -->
+<div class="space-y-8">
+
+    <!-- GRAFIK KALORI -->
+    <div class="bg-white p-6 rounded-2xl shadow-xl">
+        <h3 class="text-xl font-bold mb-4 text-center">
+            Grafik Kalori
+        </h3>
+        <canvas id="kaloriChart"></canvas>
+    </div>
+
+    <!-- GRAFIK FUZZY -->
+    <div class="bg-white p-6 rounded-2xl shadow-xl">
+        <h3 class="text-xl font-bold mb-3 text-center">
+            Grafik Fuzzy Trapezoid (Umur)
+        </h3>
+        <p class="text-sm text-slate-600 text-center mb-4">
+            Fungsi keanggotaan umur: Muda, Dewasa, dan Tua
+        </p>
+        <canvas id="fuzzyChart"></canvas>
+    </div>
+
+</div>
+</div>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+new Chart(document.getElementById('kaloriChart'), {
+    type: 'bar',
+    data: {
+        labels: ['BMR', 'Kalori Ideal'],
+        datasets: [{
+            data: [{{ bmr }}, {{ kalori }}],
+            backgroundColor: ['#10b981', '#06b6d4']
+        }]
+    },
+    options: {
+        plugins: { legend: { display: false } }
+    }
+});
+
+new Chart(document.getElementById('fuzzyChart'), {
+    type: 'line',
+    data: {
+        labels: {{ fuzzy_chart.x | tojson }},
+        datasets: [
+            { label: 'Muda', data: {{ fuzzy_chart.muda | tojson }}, borderColor: '#22c55e', tension: 0.3 },
+            { label: 'Dewasa', data: {{ fuzzy_chart.dewasa | tojson }}, borderColor: '#3b82f6', tension: 0.3 },
+            { label: 'Tua', data: {{ fuzzy_chart.tua | tojson }}, borderColor: '#ef4444', tension: 0.3 }
+        ]
+    },
+    options: {
+        plugins: { legend: { position: 'bottom' } }
+    }
+});
+</script>
+
+</body>
+</html>

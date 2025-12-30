@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>MY-KALORI | Hitung Kalori Harian</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-cover bg-center bg-no-repeat flex items-center justify-center p-6"
+      style="background-image: url('{{ url_for('static', filename='image.jpg') }}');">
+
+    <div class="bg-white/25 backdrop-blur-xl shadow-2xl p-12 rounded-3xl max-w-2xl text-center border border-white/30 animate-fade">
+
+        <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png"
+             class="w-32 mx-auto mb-6 drop-shadow-xl animate-float">
+             
+<h1 class="text-5xl font-extrabold text-white mb-4"
+    style="text-shadow: 0 0 10px rgba(182, 166, 166, 0.9), 
+                       0 0 20px rgba(148, 203, 235, 0.719);">
+    MY-KALORI
+</h1>
+
+
+<p class="text-lg text-white/90 mb-8 leading-relaxed drop-shadow">
+    Sistem pakar modern untuk menghitung kebutuhan kalori harian
+    menggunakan metode <b class="text-white">Forward Chaining</b> &
+    <b class="text-white">Fuzzy Logic</b>.
+</p>
+
+       <a href="/hitung"
+   class="relative px-12 py-4 text-lg font-semibold text-white rounded-2xl
+          bg-gradient-to-r from-emerald-500 to-teal-500
+          shadow-[0_0_20px_rgba(16,185,129,0.5)]
+          hover:shadow-[0_0_35px_rgba(20,184,166,0.9)]
+          hover:scale-110 active:scale-95
+          transition-all duration-300 overflow-hidden group">
+
+    <!-- Glow animasi melintas -->
+    <span class="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent 
+                 translate-x-[-200%] group-hover:translate-x-[200%] 
+                 transition-transform duration-700"></span>
+
+    Mulai Sekarang
+</a>
+
+
+    </div>
+
+    <style>
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade { animation: fade 1s ease-out; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+    </style>
+
+</body>
+</html>
